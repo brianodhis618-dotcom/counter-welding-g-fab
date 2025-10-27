@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COUNTER METALS FABRICATORS</title>
+<style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: white;
+        overflow-x: hidden;
+        background: black;
+        height: 1000px;
+        background-color: aliceblue;
+    }
+
+    /* Background video */
+    video.bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+    }
+    .overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6);
+        z-index: -1;
+    }
+
+    /* HEADER */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 10%;
+        background: wheat;
+        backdrop-filter: blur(5px);
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .logo img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 15px black;
+    }
+    .logo h1 {
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 2px;
+        font-size: 22px;
+        font-weight: 150px;
+        color:aqua;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+    }
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 90px;
+        transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+        color: #ffcc00;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        position: relative;
+        height: 900px;
+        overflow: hidden;
+    }
+    .slide {
+        position: absolute;
+        width: 100%;
+        height: 750px;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+    }
+    .slide.active { opacity: 1; }
+    .slide img {
+        width: 100%;
+        margin-top: 20px;
+        height: 800px;
+        margin-left: 0;
+        object-fit: cover;
+        filter: brightness(0.5);
+        border-radius: 10px;
+        box-shadow: 0 0 25px aqua;
+    }
+    .slide h2 {
+        position: absolute;
+        top: 20%;
+        left: 10%;
+        transform: translateY(-50%);
+        font-size:70px;
+        z-index: 10;
+        width: 300px;
+    }
+    hr{
+        box-shadow: 0 0 25px aqua;
+    }
+
+    /* SLIDER DOTS */
+    .dots {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+    }
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.6);
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    .dot.active {
+        background: #ffcc00;
+    }
+
+    /* --- GALLERY SECTION --- */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 80px 10%;
+    }
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        cursor: pointer;
+        transform: translateY(60px);
+        opacity: 0;
+        transition: transform 1s ease, opacity 1s ease;
+    }
+    .gallery-item.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+        transform: scale(1.1);
+        filter: brightness(0.6);
+    }
+
+    /* FLOATING TEXT (CENTERED) */
+    .gallery-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, 80%);
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        background: rgba(0,0,0,0.65);
+        color: #fff;
+        text-align: center;
+        opacity: 0;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        border-radius: 10px;
+    }
+    .gallery-item:hover .gallery-text {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+    button h2{
+        color: black;
+    }
+    button{
+        width: 200px;
+        height: 50px;
+        color: azure;
+        border: 2px solid aqua;
+        box-shadow: 0 0 25px aqua;
+        border-radius: 15px;
+        margin-left: 600px;
+    }
+    button:hover{
+        background-color: aqua;
+    }
+    footer{
+        width: 100%;
+        height: 100px;
+        background-color: gray;
+    }
+    .nota{
+        background-color: rgb(185, 183, 183);
+        border-radius: 10px;
+    }
+    .nota h1{
+        margin-left: 550px;
+        font-size: 50px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop class="bg-video">
+    <source src="" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <img src="istockphoto-1359352103-1024x1024.jpg" alt="Logo">
+        <h1>COUNTER METALS FABRICATORS</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="file:///C:/Users/HP/Desktop/gtry/index.html">About Us</a></li>
+            <li><a href="file:///C:/Users/HP/Desktop/service%20cot/index.html">Services</a></li>
+            <li><a href="file:///C:/Users/HP/Desktop/trgh/index.html">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="slide active"><img src="pexels-olly-3769021.jpg" alt=""><h2>Precision Welding Solutions</h2></div>
+    <div class="slide"><img src="pexels-korhan-erdol-1123380-2554128.jpg" alt=""><h2>Custom Metal Design</h2></div>
+    <div class="slide"><img src="pexels-mikhail-nilov-6893921.jpg" alt=""><h2>Industrial Fabrication Experts</h2></div>
+    <div class="slide"><img src="561308833_1337361021120035_2235186046772697378_n.jpg" alt=""><h2>Built Strong, Built to Last</h2></div>
+
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</section>
+<a href="file:///C:/Users/HP/Desktop/service%20cot/index.html"><button><h2>View items</h2></button></a>
+<br>
+<br><br>
+<hr>
+<div class="nota">
+    <br>
+    <h1>Our Designs</h1>
+<!-- GALLERY SECTION -->
+<section class="gallery">
+    <div class="gallery-item"><img src="555884403_122106467079011456_5819872503428654396_n.jpg"><div class="gallery-text"><h3>Welding Works</h3><p>High-quality stainless steel welding.</p></div></div>
+    <div class="gallery-item"><img src="470588481_122126392952569137_4562560905733680383_n (1).jpg"><div class="gallery-text"><h3>Steel Doors</h3><p>Get strong steel doors of all types.</p></div></div>
+    <div class="gallery-item"><img src="527702375_1109597004603426_3512900420607100462_n.jpg"><div class="gallery-text"><h3>Metal Gates</h3><p>Beautifully designed and durable gates.</p></div></div>
+    <div class="gallery-item"><img src="543590972_1320774656224754_7112638519056451830_n.jpg"><div class="gallery-text"><h3>Custom Fabrication</h3><p>Precision-engineered designs.</p></div></div>
+    <div class="gallery-item"><img src="istockphoto-1359352103-1024x1024.jpg"><div class="gallery-text"><h3>Weld Repairs</h3><p>Restoring metal strength and beauty.</p></div></div>
+    <div class="gallery-item"><img src="534797493_1147168534124684_8693817813827154715_n.jpg"><div class="gallery-text"><h3>Industrial Projects</h3><p>Heavy-duty welding and assembly.</p></div></div>
+    <div class="gallery-item"><img src="560631582_790466317208761_84464575262812990_n.jpg"><div class="gallery-text"><h3>Metal Furniture</h3><p>Stylish and sturdy metal furniture.</p></div></div>
+    <div class="gallery-item"><img src="543590972_1320774656224754_7112638519056451830_n.jpg"><div class="gallery-text"><h3>Grills</h3><p>Custom stair and railing fabrication.</p></div></div>
+    <div class="gallery-item"><img src="527702375_1109597004603426_3512900420607100462_n.jpg"><div class="gallery-text"><h3>Artistic Pieces</h3><p>Creative craftsmanship in metal art.</p></div></div>
+    <div class="gallery-item"><img src="555884403_122106467079011456_5819872503428654396_n.jpg"><div class="gallery-text"><h3>Welding Works</h3><p>High-quality stainless steel welding.</p></div></div>
+    
+    <div class="gallery-item"><img src="471226516_122126393078569137_2434057804533238361_n (1).jpg"><div class="gallery-text"><h3>Welding Works</h3><p>High-quality stainless steel welding.</p></div></div>
+    <div class="gallery-item"><img src="522523270_726086660313394_1203303442924386652_n.jpg"><div class="gallery-text"><h3>Welding Works</h3><p>High-quality stainless steel welding.</p></div></div>
+
+
+
+</section>
+
+<a href="file:///C:/Users/HP/Desktop/gtry/index.html"><button><h2>Read more</h2></button></a>
+<br><br>
+</div>
+
+<footer>
+    <h2>contact us 📞0726612968 or 0706642406</h2>
+</footer>
+
+<script>
+    // HERO SLIDESHOW
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let current = 0;
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+            dots[i].classList.toggle('active', i === index);
+        });
+        current = index;
+    }
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+    setInterval(() => showSlide((current + 1) % slides.length), 10000);
+
+    // SCROLL-IN EFFECT FOR GALLERY
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('show');
+        });
+    }, { threshold: 0.2 });
+    galleryItems.forEach(item => observer.observe(item));
+</script>
+
+</body>
+</html>
